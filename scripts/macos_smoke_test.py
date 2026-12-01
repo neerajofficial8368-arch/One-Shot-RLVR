@@ -136,12 +136,18 @@ def main() -> None:
     print(f"Model: {args.model}")
     print(f"Dataset row: {args.data} [{args.index}]")
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model,
-        torch_dtype=dtype,
-        trust_remote_code=True,
-    )
+    try:
+        tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model,
+            dtype=dtype,
+            trust_remote_code=True,
+        )
+    except Exception as error:
+        raise RuntimeError(
+            f"Could not load model '{args.model}'. Check internet access to Hugging Face "
+            "or pass --model with a local model directory."
+        ) from error
     model.to(device)
     model.eval()
 

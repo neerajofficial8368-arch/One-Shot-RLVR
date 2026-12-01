@@ -45,6 +45,7 @@ and pyarrow, then run:
 conda create -y -n rlvr_mac python=3.11
 conda activate rlvr_mac
 python -m pip install torch==2.6.0 transformers pandas pyarrow
+export HF_HUB_DISABLE_XET=1
 python scripts/macos_smoke_test.py
 ```
 
