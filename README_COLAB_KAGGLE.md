@@ -42,14 +42,16 @@ Mac, activate a Python environment containing PyTorch, Transformers, pandas,
 and pyarrow, then run:
 
 ```bash
-conda activate rlvr_train
+conda create -y -n rlvr_mac python=3.11
+conda activate rlvr_mac
+python -m pip install torch==2.6.0 transformers pandas pyarrow
 python scripts/macos_smoke_test.py
 ```
 
 This loads one bundled `pi1_r128` example, generates one response with
 `Qwen/Qwen2.5-Math-1.5B` using Apple MPS or CPU, and runs the repository's
-reward checker. It is an inference/reward smoke test only; it is not RLVR
-training and is not comparable to the eight-GPU experiment.
+standalone math reward checker. It is an inference/reward smoke test only; it
+is not RLVR training and is not comparable to the eight-GPU experiment.
 
 Official resource references:
 

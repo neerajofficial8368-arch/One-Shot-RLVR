@@ -9,6 +9,7 @@ MPS (or CPU), and runs the repository's math reward checker when available.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 from pathlib import Path
 from typing import Any
@@ -99,9 +100,18 @@ def calculate_reward(
             ground_truth,
             extra_info,
         )
-    except Exception as error:  # pragma: no cover - depends on optional grader paths
-        print(f"Reward check unavailable: {error}")
-        return None
+    except Exception as verl_error:  # The full verl runtime is CUDA-oriented.
+        scorer_path = REPO_ROOT / "verl/utils/reward_score/math.py"
+        try:
+            spec = importlib.util.spec_from_file_location("macos_math_reward", scorer_path)
+            if spec is None or spec.loader is None:
+                raise ImportError(f"Could not load reward scorer: {scorer_path}")
+            scorer = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(scorer)
+            return float(scorer.compute_score(response, ground_truth))
+        except Exception as fallback_error:  # pragma: no cover - defensive error path
+            print(f"Reward check unavailable: {verl_error}; fallback failed: {fallback_error}")
+            return None
 
 
 def main() -> None:

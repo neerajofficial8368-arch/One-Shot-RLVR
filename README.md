@@ -24,11 +24,13 @@ The full training pipeline requires Linux, NVIDIA CUDA, and compatible GPUs. It 
 The CUDA training scripts cannot run on macOS. To verify the repository locally, use the Mac-safe inference and reward smoke test below. It uses Transformers on Apple MPS when available, or CPU as a fallback. This is not equivalent to RLVR training and does not reproduce the paper results.
 
 ```bash
-conda activate rlvr_train
+conda create -y -n rlvr_mac python=3.11
+conda activate rlvr_mac
+python -m pip install torch==2.6.0 transformers pandas pyarrow
 python scripts/macos_smoke_test.py
 ```
 
-The command uses one example from `data/train/one_shot_rlvr/pi1_r128.parquet` and downloads `Qwen/Qwen2.5-Math-1.5B` from Hugging Face if it is not already cached. Use a Linux NVIDIA machine for the original training launcher.
+Do not install the CUDA training requirements into this Mac environment. The command uses one example from `data/train/one_shot_rlvr/pi1_r128.parquet` and downloads `Qwen/Qwen2.5-Math-1.5B` from Hugging Face if it is not already cached. Use a Linux NVIDIA machine for the original training launcher.
 
 ### Train Enviroment
 
