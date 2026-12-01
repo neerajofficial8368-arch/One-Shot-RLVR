@@ -34,6 +34,23 @@ capability 7.0 or newer. This repository also imports FlashAttention in the
 training workers; the default FlashAttention CUDA path is intended for Ampere,
 Ada, or Hopper GPUs. Prefer an L4, A100, or H100.
 
+## macOS-compatible smoke test
+
+The original RLVR training launcher cannot run on macOS because it requires
+CUDA, vLLM, and FlashAttention. To verify the repository on an Apple Silicon
+Mac, activate a Python environment containing PyTorch, Transformers, pandas,
+and pyarrow, then run:
+
+```bash
+conda activate rlvr_train
+python scripts/macos_smoke_test.py
+```
+
+This loads one bundled `pi1_r128` example, generates one response with
+`Qwen/Qwen2.5-Math-1.5B` using Apple MPS or CPU, and runs the repository's
+reward checker. It is an inference/reward smoke test only; it is not RLVR
+training and is not comparable to the eight-GPU experiment.
+
 Official resource references:
 
 - [Colab FAQ](https://research.google.com/colaboratory/faq.html)

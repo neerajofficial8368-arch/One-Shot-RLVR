@@ -19,6 +19,17 @@ You do not need separate environments for every command, but keeping separate tr
 
 The full training pipeline requires Linux, NVIDIA CUDA, and compatible GPUs. It is not supported unchanged on macOS, Apple Silicon, or CPU-only systems. On macOS, use this repository for data preparation or other supported lightweight tasks; use a Linux NVIDIA machine for the original training run. See [README_COLAB_KAGGLE.md](README_COLAB_KAGGLE.md) for platform-specific details.
 
+### macOS smoke test
+
+The CUDA training scripts cannot run on macOS. To verify the repository locally, use the Mac-safe inference and reward smoke test below. It uses Transformers on Apple MPS when available, or CPU as a fallback. This is not equivalent to RLVR training and does not reproduce the paper results.
+
+```bash
+conda activate rlvr_train
+python scripts/macos_smoke_test.py
+```
+
+The command uses one example from `data/train/one_shot_rlvr/pi1_r128.parquet` and downloads `Qwen/Qwen2.5-Math-1.5B` from Hugging Face if it is not already cached. Use a Linux NVIDIA machine for the original training launcher.
+
 ### Train Enviroment
 
 Our training pipeline is adapted from [verl](https://github.com/volcengine/verl) and  [rllm(DeepScaleR)](https://github.com/agentica-project/rllm). The installation commands that we verified as viable are as follows:
